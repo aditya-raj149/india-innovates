@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Impact &amp; Scalability Metrics</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&amp;family=Michroma&amp;family=Montserrat:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arimo', sans-serif;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* -----------------------------------------------------------
+           BACKGROUND ELEMENTS
+           ----------------------------------------------------------- */
+        .bg-image {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1280px;
+            height: 720px;
+            z-index: 1;
+            object-fit: cover;
+        }
+
+        .bg-overlay {
+            position: absolute;
+            z-index: 200;
+            left: 273px;
+            top: -322px;
+            width: 782px;
+            height: 1391px;
+            transform: rotate(270deg);
+            transform-origin: center center;
+            opacity: 0.04;
+            pointer-events: none;
+        }
+
+        /* -----------------------------------------------------------
+           LOGOS
+           ----------------------------------------------------------- */
+        .logo-left {
+            position: absolute;
+            left: 43px;
+            top: 33px;
+            width: 91px;
+            height: 91px;
+            z-index: 203;
+        }
+
+        .logo-right {
+            position: absolute;
+            left: 1097px;
+            top: 8px;
+            width: 166px;
+            height: 141px;
+            z-index: 202;
+        }
+
+        /* -----------------------------------------------------------
+           CONTENT LAYOUT
+           ----------------------------------------------------------- */
+        .content-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 205;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 60px 30px 60px;
+            box-sizing: border-box;
+        }
+
+        /* Header */
+        .header-section {
+            margin-top: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 210;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-badge {
+            font-family: 'Michroma', sans-serif;
+            font-size: 10px;
+            color: #fff;
+            background-color: #e47f42;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            display: inline-block;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .main-title {
+            font-family: 'Michroma', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 480px 1fr;
+            gap: 25px;
+            height: 100%;
+        }
+
+        /* -----------------------------------------------------------
+           SECTION 1: IMPACT TABLE
+           ----------------------------------------------------------- */
+        .impact-card {
+            background-color: rgba(20, 20, 30, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .card-header {
+            font-family: 'Michroma', sans-serif;
+            font-size: 14px;
+            color: #e47f42;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(228, 127, 66, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .impact-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .impact-table th {
+            text-align: left;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            color: #a0aec0;
+            text-transform: uppercase;
+            padding-bottom: 5px;
+        }
+
+        .impact-table td {
+            vertical-align: middle;
+            padding: 8px 10px;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .impact-table tr td:first-child {
+            border-top-left-radius: 6px;
+            border-bottom-left-radius: 6px;
+        }
+        .impact-table tr td:last-child {
+            border-top-right-radius: 6px;
+            border-bottom-right-radius: 6px;
+        }
+
+        .metric-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .metric-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(228, 127, 66, 0.15);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e47f42;
+            font-size: 14px;
+        }
+
+        .metric-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .metric-desc {
+            font-size: 10px;
+            color: #cbd5e0;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .val-transition {
+            font-family: 'Arimo', sans-serif;
+            font-size: 14px;
+            color: #cbd5e0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        
+        .arrow-right {
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        .change-badge {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            text-align: center;
+            min-width: 60px;
+        }
+
+        /* -----------------------------------------------------------
+           RIGHT COLUMN
+           ----------------------------------------------------------- */
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* SECTION 2: ROI BOX */
+        .roi-box {
+            background-color: rgba(228, 127, 66, 0.15);
+            border: 1px solid rgba(228, 127, 66, 0.5);
+            border-radius: 12px;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            height: 140px;
+        }
+
+        .roi-bg-icon {
+            position: absolute;
+            right: -20px;
+            bottom: -30px;
+            font-size: 150px;
+            color: rgba(228, 127, 66, 0.05);
+            transform: rotate(-10deg);
+            z-index: 0;
+        }
+
+        .roi-content {
+            z-index: 2;
+        }
+
+        .roi-title {
+            font-family: 'Michroma', sans-serif;
+            font-size: 12px;
+            color: #e47f42;
+            margin-bottom: 5px;
+        }
+
+        .roi-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            line-height: 1;
+        }
+
+        .roi-desc {
+            font-family: 'Arimo', sans-serif;
+            font-size: 14px;
+            color: #cbd5e0;
+            margin-top: 5px;
+        }
+
+        .roi-visual {
+            z-index: 2;
+            text-align: right;
+        }
+
+        .roi-badge {
+            background: #e47f42;
+            color: #000;
+            font-family: 'Michroma', sans-serif;
+            font-size: 24px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(228, 127, 66, 0.4);
+        }
+
+        .invest-text {
+            font-size: 12px;
+            color: #cbd5e0;
+            margin-top: 8px;
+        }
+
+        /* SECTION 3: ROADMAP */
+        .roadmap-card {
+            background-color: rgba(20, 20, 30, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 30px;
+            padding: 0 10px;
+        }
+
+        /* Connecting Line */
+        .timeline-line {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            height: 2px;
+            background-color: #e47f42;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        .phase-item {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 25%;
+        }
+
+        .phase-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1a202c;
+            border: 2px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 16px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+
+        .phase-item:hover .phase-dot {
+            transform: scale(1.1);
+        }
+
+        .phase-title {
+            font-family: 'Michroma', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .phase-desc {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .phase-detail {
+            font-family: 'Arimo', sans-serif;
+            font-size: 11px;
+            color: #a0aec0;
+        }
+        
+        /* Phase Colors */
+        .p1 .phase-dot { border-color: #4ade80; color: #4ade80; background: rgba(74, 222, 128, 0.1); }
+        .p1 .phase-title { color: #4ade80; }
+        
+        .p2 .phase-dot { border-color: #60a5fa; color: #60a5fa; background: rgba(96, 165, 250, 0.1); }
+        .p2 .phase-title { color: #60a5fa; }
+        
+        .p3 .phase-dot { border-color: #facc15; color: #facc15; background: rgba(250, 204, 21, 0.1); }
+        .p3 .phase-title { color: #facc15; }
+        
+        .p4 .phase-dot { border-color: #e47f42; color: #e47f42; background: rgba(228, 127, 66, 0.1); }
+        .p4 .phase-title { color: #e47f42; }
+
+        /* SDG Footer */
+        .sdg-container {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.03);
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .sdg-label {
+            font-family: 'Michroma', sans-serif;
+            font-size: 10px;
+            color: #a0aec0;
+            white-space: nowrap;
+        }
+
+        .sdg-icons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .sdg-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Image -->
+<img alt="Background" class="bg-image" src="https://page.gensparksite.com/template_extract/538a0172-4aed-44fa-b72a-d158a0441c4f/slide_4/background_unused_2.png"/>
+<!-- Texture Overlay -->
+<div class="bg-overlay">
+<svg height="100%" preserveaspectratio="none" viewbox="0 0 11177825 19873686" width="100%">
+<defs>
+<pattern height="100%" id="pattern_fill_overlay" patternunits="userSpaceOnUse" width="100%">
+<image height="100%" href="https://page.gensparksite.com/template_extract/538a0172-4aed-44fa-b72a-d158a0441c4f/slide_4/shape_fill_slide_0.svg" preserveaspectratio="none" width="100%" x="0" y="0"/>
+</pattern>
+</defs>
+<path d="M 0 0 L 11177825 0 L 11177825 19873686 L 0 19873686 L 0 0 Z" fill="url(#pattern_fill_overlay)"></path>
+</svg>
+</div>
+<!-- Logos -->
+<div class="logo-left">
+<svg height="100%" viewbox="0 0 1300456 1300456" width="100%">
+<defs>
+<clippath id="clip_logo_left">
+<path d="M 0 0 L 1300456 0 L 1300456 1300456 L 0 1300456 L 0 0 Z"></path>
+</clippath>
+</defs>
+<image clip-path="url(#clip_logo_left)" height="100%" href="https://page.gensparksite.com/template_extract/538a0172-4aed-44fa-b72a-d158a0441c4f/slide_4/shape_fill_slide_3.png" preserveaspectratio="xMidYMid meet" width="100%"/>
+</svg>
+</div>
+<div class="logo-right">
+<svg height="100%" viewbox="0 0 2374487 2022916" width="100%">
+<defs>
+<clippath id="clip_logo_right">
+<path d="M 0 0 L 2374487 0 L 2374487 2022916 L 0 2022916 L 0 0 Z"></path>
+</clippath>
+</defs>
+<image clip-path="url(#clip_logo_right)" height="100%" href="https://page.gensparksite.com/template_extract/538a0172-4aed-44fa-b72a-d158a0441c4f/slide_4/shape_fill_slide_2.png" preserveaspectratio="xMidYMid meet" width="100%"/>
+</svg>
+</div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<div class="header-section">
+<div class="section-badge">IMPACT</div>
+<h1 class="main-title">₹11,000 CRORE NATIONAL IMPACT &amp; SCALABILITY</h1>
+</div>
+<div class="main-grid">
+<!-- Left Column: Metrics -->
+<div class="impact-card">
+<div class="card-header">
+<span><i class="fa-solid fa-chart-line"></i> MEASURABLE OUTCOMES</span>
+</div>
+<table class="impact-table">
+<!-- Resolution -->
+<tr>
+<td>
+<div class="metric-cell">
+<div class="metric-icon"><i class="fa-regular fa-clock"></i></div>
+<div>
+<div class="metric-text">Resolution Time</div>
+</div>
+</div>
+</td>
+<td>
+<div class="val-transition">
+                                    45d <i class="fa-solid fa-arrow-right-long arrow-right"></i> <strong class="text-green-400">3-7d</strong>
+</div>
+</td>
+<td>
+<div class="change-badge">-85%</div>
+</td>
+</tr>
+<!-- Misrouting -->
+<tr>
+<td>
+<div class="metric-cell">
+<div class="metric-icon"><i class="fa-solid fa-signs-post"></i></div>
+<div>
+<div class="metric-text">Misrouting Rate</div>
+</div>
+</div>
+</td>
+<td>
+<div class="val-transition">
+                                    45% <i class="fa-solid fa-arrow-right-long arrow-right"></i> <strong class="text-green-400">&lt;5%</strong>
+</div>
+</td>
+<td>
+<div class="change-badge">-89%</div>
+</td>
+</tr>
+<!-- Satisfaction -->
+<tr>
+<td>
+<div class="metric-cell">
+<div class="metric-icon"><i class="fa-regular fa-face-smile"></i></div>
+<div>
+<div class="metric-text">Satisfaction</div>
+</div>
+</div>
+</td>
+<td>
+<div class="val-transition">
+                                    34% <i class="fa-solid fa-arrow-right-long arrow-right"></i> <strong class="text-green-400">78%+</strong>
+</div>
+</td>
+<td>
+<div class="change-badge">+129%</div>
+</td>
+</tr>
+<!-- Duplicates -->
+<tr>
+<td>
+<div class="metric-cell">
+<div class="metric-icon"><i class="fa-solid fa-clone"></i></div>
+<div>
+<div class="metric-text">Duplicates</div>
+</div>
+</div>
+</td>
+<td>
+<div class="val-transition">
+                                    40% <i class="fa-solid fa-arrow-right-long arrow-right"></i> <strong class="text-green-400">&lt;10%</strong>
+</div>
+</td>
+<td>
+<div class="change-badge">-75%</div>
+</td>
+</tr>
+<!-- Cost -->
+<tr>
+<td>
+<div class="metric-cell">
+<div class="metric-icon"><i class="fa-solid fa-coins"></i></div>
+<div>
+<div class="metric-text">Cost per Case</div>
+</div>
+</div>
+</td>
+<td>
+<div class="val-transition">
+                                    ₹1000 <i class="fa-solid fa-arrow-right-long arrow-right"></i> <strong class="text-green-400">₹100</strong>
+</div>
+</td>
+<td>
+<div class="change-badge">-90%</div>
+</td>
+</tr>
+<!-- Languages -->
+<tr>
+<td>
+<div class="metric-cell">
+<div class="metric-icon"><i class="fa-solid fa-language"></i></div>
+<div>
+<div class="metric-text">Languages</div>
+</div>
+</div>
+</td>
+<td>
+<div class="val-transition">
+                                    1-2 <i class="fa-solid fa-arrow-right-long arrow-right"></i> <strong class="text-green-400">12</strong>
+</div>
+</td>
+<td>
+<div class="change-badge">+500%</div>
+</td>
+</tr>
+<!-- Accessibility -->
+<tr>
+<td>
+<div class="metric-cell">
+<div class="metric-icon"><i class="fa-solid fa-universal-access"></i></div>
+<div>
+<div class="metric-text">Accessibility</div>
+</div>
+</div>
+</td>
+<td>
+<div class="val-transition">
+                                    None <i class="fa-solid fa-arrow-right-long arrow-right"></i> <strong class="text-green-400">WCAG</strong>
+</div>
+</td>
+<td>
+<div class="change-badge" style="background:rgba(228,127,66,0.2); color:#e47f42; border-color:rgba(228,127,66,0.5);">NEW</div>
+</td>
+</tr>
+</table>
+</div>
+<!-- Right Column -->
+<div class="right-col">
+<!-- ROI Box -->
+<div class="roi-box">
+<i class="fa-solid fa-piggy-bank roi-bg-icon"></i>
+<div class="roi-content">
+<div class="roi-title">NATIONAL ANNUAL SAVINGS</div>
+<div class="roi-number">₹11,000 CR</div>
+<div class="roi-desc">500 Cities • Efficiency + Productivity</div>
+</div>
+<div class="roi-visual">
+<div class="roi-badge">110x ROI</div>
+<div class="invest-text">Inv: ₹50-100 Cr</div>
+</div>
+</div>
+<!-- Roadmap -->
+<div class="roadmap-card">
+<div class="card-header">
+<span><i class="fa-solid fa-road"></i> 4-PHASE ROLLOUT STRATEGY</span>
+</div>
+<div class="timeline-wrapper">
+<div class="timeline-line"></div>
+<!-- Phase 1 -->
+<div class="phase-item p1">
+<div class="phase-dot"><i class="fa-solid fa-city"></i></div>
+<div class="phase-title">PHASE 1</div>
+<div class="phase-desc">1 City Pilot</div>
+<div class="phase-detail">Web • 50K/yr</div>
+</div>
+<!-- Phase 2 -->
+<div class="phase-item p2">
+<div class="phase-dot"><i class="fa-solid fa-mobile-screen"></i></div>
+<div class="phase-title">PHASE 2</div>
+<div class="phase-desc">District</div>
+<div class="phase-detail">Mobile • 5L/yr</div>
+</div>
+<!-- Phase 3 -->
+<div class="phase-item p3">
+<div class="phase-dot"><i class="fa-solid fa-building-columns"></i></div>
+<div class="phase-title">PHASE 3</div>
+<div class="phase-desc">State</div>
+<div class="phase-detail">CPGRAMS • 50L/yr</div>
+</div>
+<!-- Phase 4 -->
+<div class="phase-item p4">
+<div class="phase-dot"><i class="fa-solid fa-flag"></i></div>
+<div class="phase-title">PHASE 4</div>
+<div class="phase-desc">National</div>
+<div class="phase-detail">PMO • 5Cr/yr</div>
+</div>
+</div>
+<!-- SDG Footer -->
+<div class="sdg-container">
+<span class="sdg-label">UN SDG ALIGNMENT:</span>
+<div class="sdg-icons">
+<div class="sdg-badge" style="background-color: #26bde2;" title="Clean Water">6</div>
+<div class="sdg-badge" style="background-color: #fd6925;" title="Infrastructure">9</div>
+<div class="sdg-badge" style="background-color: #dd1367;" title="Reduced Inequalities">10</div>
+<div class="sdg-badge" style="background-color: #fd9d24;" title="Sustainable Cities">11</div>
+<div class="sdg-badge" style="background-color: #00689d;" title="Strong Institutions">16</div>
+<div class="sdg-badge" style="background-color: #19486a;" title="Partnerships">17</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
